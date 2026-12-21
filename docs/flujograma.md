@@ -1,29 +1,40 @@
 
 ```mermaid
 flowchart TD
-    A[Usuario abre pagina_clase] --> B{Sesion / Rol en localStorage}
-    B -->|Sin sesion| C[Login / Registro]
-    C --> D[auth_router.py]
-    D --> E[(MongoDB Atlas: usuarios)]
-    E --> B
+    A[Usuario abre pagina_clase] --> B[app-routing-module.ts + rol.guard.ts]
+    B --> C{Sesion / Rol en localStorage}
 
-    B -->|Rol 2: Cliente| F[Productos / Catalogo Angular]
-    F --> G[Carrito en localStorage]
-    G --> H[Checkout / Crear Pedido]
-    H --> I[pedidos_router.py]
-    I --> J[(MongoDB Atlas: pedidos)]
-    J --> K[Vista Pedidos]
+    C -->|Sin sesion| D[login]
+    D --> E[auth.service.ts]
+    E --> F[auth.interceptor.ts]
+    F --> G[auth_router.py -> auth_controller.py]
+    G --> H[models/usuario.py -> MongoDB Atlas]
+    H --> C
 
-    B -->|Rol 1: Admin| L[admin-panel]
-    L --> L1[admin-pedidos.ts]
-    L --> L2[admin-productos.ts]
-    L --> L3[admin-reportes.ts]
-    L --> L4[admin-usuarios.ts]
-    L1 --> M[pedidos_router.py]
-    L2 --> N[productos_router.py]
-    L3 --> M
-    L3 --> N
-    L4 --> D
-    M --> O[(MongoDB Atlas)]
-    N --> O
+    C -->|Rol 2: Cliente| I[productos + producto-imagen.ts]
+    I --> J[productos.service.ts]
+    I --> K[carrito.service.ts / localStorage]
+    K --> L[pedidos]
+    L --> M[pedidos.service.ts]
+    M --> F
+    F --> N[pedidos_router.py -> pedidos_controller.py]
+    N --> O[models/pedido.py -> MongoDB Atlas]
+
+    C -->|Rol 1: Admin| P[admin-panel]
+    P --> P1[admin-usuarios.ts]
+    P --> P2[admin-productos.ts]
+    P --> P3[admin-pedidos.ts]
+    P --> P4[admin-reportes.ts]
+    P1 --> E
+    P2 --> J
+    P3 --> M
+    P4 --> J
+    P4 --> M
+    J --> F
+    F --> Q[productos_router.py -> productos_controller.py]
+    Q --> R[models/producto.py -> MongoDB Atlas]
+
+    G -.-> S[core/database.py & db.py]
+    N -.-> S
+    Q -.-> S
 ```
