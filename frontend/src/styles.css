@@ -1,0 +1,291 @@
+
+/* You can add global styles to this file, and also import other style files */
+:root {
+  --bg-top: #f8f5ff;
+  --bg-bottom: #ebe2ff;
+  --surface: rgba(255, 255, 255, 0.88);
+  --surface-soft: #f3ebff;
+  --primary: #6d28d9;
+  --primary-hover: #5b21b6;
+  --accent-soft: #ddd6fe;
+  --text-main: #1e1b4b;
+  --text-muted: #5b557a;
+  --border-ghibli: rgba(109, 40, 217, 0.16);
+  --shadow-soft: 0 12px 32px rgba(76, 29, 149, 0.08);
+  --radius-card: 18px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: var(--text-main);
+  background:
+    radial-gradient(circle at 12% 10%, rgba(167, 139, 250, 0.24), transparent 42%),
+    radial-gradient(circle at 88% 18%, rgba(216, 180, 254, 0.30), transparent 45%),
+    linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+}
+
+/* Tarjetas y contenedores */
+.ghibli-card {
+  background: var(--surface);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-ghibli);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-soft);
+}
+
+/* Botones */
+.btn-morado {
+  background: linear-gradient(135deg, var(--primary), #7c3aed);
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 0.6rem 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.btn-morado:hover:not(:disabled) {
+  background: linear-gradient(135deg, var(--primary-hover), var(--primary));
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(109, 40, 217, 0.25);
+}
+
+.btn-lila {
+  background: var(--surface-soft);
+  color: var(--primary);
+  border: 1px solid var(--accent-soft);
+  border-radius: 12px;
+  padding: 0.55rem 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Tablas responsive */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 14px;
+  border: 1px solid var(--border-ghibli);
+  background: #fff;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.94rem;
+}
+
+th, td {
+  padding: 0.75rem 0.9rem;
+  text-align: left;
+  border-bottom: 1px solid rgba(109, 40, 217, 0.08);
+}
+
+th {
+  background: var(--surface-soft);
+  color: var(--primary);
+  font-weight: 700;
+}
+
+/* Header / Barra superior */
+header, nav, .navbar, .topbar {
+  background: rgba(255, 255, 255, 0.85) !important;
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(109, 40, 217, 0.16);
+}
+
+/* Botones por defecto */
+button:not(.btn-reset) {
+  border-radius: 12px;
+  font-weight: 600;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+button.primary, button[type="submit"], .btn-primary, .btn-morado {
+  background: linear-gradient(135deg, #6d28d9, #8b5cf6) !important;
+  color: #fff !important;
+  border: none !important;
+  box-shadow: 0 6px 18px rgba(109, 40, 217, 0.22);
+}
+
+button.primary:hover, button[type="submit"]:hover, .btn-primary:hover, .btn-morado:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(109, 40, 217, 0.32);
+}
+
+/* Inputs y selects */
+input, select, textarea {
+  background: #faf7ff !important;
+  border: 1px solid rgba(109, 40, 217, 0.22) !important;
+  border-radius: 10px;
+  padding: 0.55rem 0.75rem;
+  color: #1e1b4b;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: #7c3aed !important;
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+}
+
+/* Penetración en componentes Angular para tarjetas, carrito y sidebar admin */
+::ng-deep .card,
+::ng-deep .producto-card,
+::ng-deep .carrito-box,
+::ng-deep .panel,
+::ng-deep .box {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border: 1px solid rgba(109, 40, 217, 0.16) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 12px 28px rgba(76, 29, 149, 0.08) !important;
+}
+
+::ng-deep aside,
+::ng-deep .sidebar,
+::ng-deep .admin-sidebar {
+  background: linear-gradient(180deg, #4c1d95 0%, #6d28d9 60%, #7c3aed 100%) !important;
+  color: #f5f3ff !important;
+  border-radius: 18px;
+}
+
+::ng-deep aside a,
+::ng-deep .sidebar a,
+::ng-deep .admin-sidebar a {
+  color: #ede9fe !important;
+  border-radius: 10px;
+}
+
+::ng-deep aside a.active,
+::ng-deep .sidebar a.active,
+::ng-deep .admin-sidebar a.active {
+  background: rgba(255, 255, 255, 0.2) !important;
+  color: #ffffff !important;
+}
+
+/* Header con presencia y acento morado */
+header, nav, .navbar, .topbar,
+app-navbar, app-header {
+  background: linear-gradient(90deg, rgba(59, 7, 100, 0.92), rgba(109, 40, 217, 0.88)) !important;
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(233, 213, 255, 0.28) !important;
+  box-shadow: 0 10px 30px rgba(46, 16, 101, 0.22);
+  color: #fff !important;
+}
+
+header a, nav a, .navbar a, .topbar a {
+  color: #f3e8ff !important;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.42rem 0.85rem;
+  border-radius: 999px;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+header a:hover, nav a:hover {
+  background: rgba(255, 255, 255, 0.16);
+  transform: translateY(-1px);
+}
+
+/* Tarjetas de productos con estética Ghibli/cristal lavanda */
+::ng-deep .card,
+::ng-deep .producto-card,
+::ng-deep .panel,
+::ng-deep .box,
+::ng-deep [class*="card"] {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.94), rgba(243, 232, 255, 0.82)) !important;
+  border: 1px solid rgba(139, 92, 246, 0.26) !important;
+  border-radius: 22px !important;
+  padding: 1.25rem !important;
+  box-shadow:
+    0 14px 30px rgba(76, 29, 149, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+::ng-deep .card::before,
+::ng-deep .producto-card::before,
+::ng-deep [class*="card"]::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 5px;
+  background: linear-gradient(90deg, #7c3aed, #c084fc, #f0abfc);
+  opacity: 0.9;
+}
+
+::ng-deep .card:hover,
+::ng-deep .producto-card:hover,
+::ng-deep [class*="card"]:hover {
+  transform: translateY(-4px);
+  border-color: rgba(109, 40, 217, 0.48) !important;
+  box-shadow: 0 20px 38px rgba(88, 28, 135, 0.18) !important;
+}
+
+/* Carrito destacado a la derecha */
+::ng-deep .carrito-box,
+::ng-deep .carrito,
+::ng-deep [class*="carrito"] {
+  background: linear-gradient(180deg, rgba(250, 245, 255, 0.97), rgba(233, 213, 255, 0.78)) !important;
+  border: 1.5px solid rgba(124, 58, 237, 0.35) !important;
+  border-radius: 24px !important;
+  box-shadow: 0 18px 36px rgba(91, 33, 182, 0.16) !important;
+  position: sticky;
+  top: 84px;
+}
+
+/* Botones fuera del borde negro por defecto */
+button,
+::ng-deep button {
+  appearance: none;
+  border-radius: 999px !important;
+  padding: 0.52rem 1.05rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+/* Botón principal (Agregar al carrito / Pagar / Submit) */
+button[type="submit"],
+.btn-primary,
+.btn-morado,
+::ng-deep button:not(.btn-reset):not([disabled]) {
+  background: linear-gradient(135deg, #5b21b6 0%, #7c3aed 55%, #9333ea 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  box-shadow: 0 8px 18px rgba(91, 33, 182, 0.24) !important;
+}
+
+button:hover:not(:disabled),
+::ng-deep button:hover:not(:disabled) {
+  transform: translateY(-1.5px);
+  box-shadow: 0 12px 24px rgba(91, 33, 182, 0.34) !important;
+}
+
+button:disabled,
+::ng-deep button:disabled {
+  background: #ddd6fe !important;
+  color: #6b7280 !important;
+  border: 1px solid rgba(109, 40, 217, 0.15) !important;
+  box-shadow: none !important;
+  cursor: not-allowed;
+}
+
+/* Botón secundario (Vaciar carrito / Cerrar sesión) */
+::ng-deep .btn-secondary,
+::ng-deep .btn-lila,
+::ng-deep button.vaciar {
+  background: rgba(255, 255, 255, 0.9) !important;
+  color: #5b21b6 !important;
+  border: 1.5px solid rgba(124, 58, 237, 0.35) !important;
+  box-shadow: none !important;
+}

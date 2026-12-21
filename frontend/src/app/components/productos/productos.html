@@ -1,0 +1,107 @@
+
+<header class="topbar">
+  <h2>Productos</h2>
+  <nav class="actions">
+    <a routerLink="/pedidos">Pedidos</a>
+    <a *ngIf="usuario?.rol === 1 || usuario?.rol === 'admin'" routerLink="/admin">Panel admin</a>
+    <button type="button" (click)="cerrarSesion()">Cerrar sesión</button>
+  </nav>
+</header>
+
+<!-- Sección Hero estilo tienda moderna -->
+<section class="store-hero">
+  <div class="hero-main">
+    <span class="hero-pill">✦ Tienda Tecnológica</span>
+    <h1>Encuentra tu próximo equipo o accesorio</h1>
+    <p>Laptops, monitores, periféricos y almacenamiento en un solo lugar, listos para tu carrito.</p>
+    <div class="hero-stats">
+      <span><strong>{{ productos.length }}</strong> productos</span>
+      <span><strong>{{ carritoItems.length }}</strong> en carrito</span>
+      <span><strong>${{ totalCarrito }}</strong> total</span>
+    </div>
+  </div>
+
+  <div class="hero-side">
+    <div class="mini-banner banner-1">
+      <span class="mini-tag">Destacados</span>
+      <h3>Laptops & Monitores</h3>
+      <p>Equipos listos para estudio y trabajo</p>
+    </div>
+    <div class="mini-banner banner-2">
+      <span class="mini-tag">Accesorios</span>
+      <h3>Mouse, Cables & USB</h3>
+      <p>Todo para completar tu setup</p>
+    </div>
+  </div>
+</section>
+
+<!-- Barra de sección de catálogo -->
+<div class="section-head">
+  <div>
+    <h3>Catálogo de productos</h3>
+    <p>Explora todos los artículos disponibles</p>
+  </div>
+  <span class="count-badge">{{ productos.length }} artículos</span>
+</div>
+
+<p *ngIf="mensajePedido" class="ok">{{ mensajePedido }}</p>
+
+<div class="layout">
+  <section class="grid">
+    <article class="card" *ngFor="let p of productos">
+      <div class="thumb-wrap">
+        <span class="card-badge">Disponible</span>
+        <img
+          [src]="getImagen(p)"
+          (error)="onImgError($event)"
+          [alt]="p.nombre"
+          class="producto-img"
+        />
+      </div>
+      <h3>{{ p.nombre }}</h3>
+      <p *ngIf="p.precio !== undefined">${{ p.precio }}</p>
+      <p class="desc" *ngIf="p.descripcion">{{ p.descripcion }}</p>
+      <button type="button" (click)="onAgregarCarrito(p)">Agregar al carrito</button>
+    </article>
+  </section>
+
+  <aside class="carrito">
+    <h3>Carrito ({{ carritoItems.length }})</h3>
+    <div *ngFor="let item of carritoItems" class="item">
+      <span>{{ item.nombre }} x{{ item.cantidad }}</span>
+      <strong>${{ item.precio * item.cantidad }}</strong>
+    </div>
+    <p class="total">Total: ${{ totalCarrito }}</p>
+    <div class="cart-actions">
+      <button type="button" (click)="vaciarCarrito()">Vaciar carrito</button>
+      <button type="button" (click)="pagarCarrito()" [disabled]="!carritoItems.length">Pagar</button>
+    </div>
+  </aside>
+</div>
+
+<!-- Modal / aviso disparado desde el header al intentar agregar sin sesión -->
+<div class="modal" *ngIf="mostrarAuthModal">
+  <div class="modal-box">
+    <h3>Necesitas una cuenta para agregar al carrito</h3>
+    <div class="tabs">
+      <button type="button" (click)="modoAuth = 'registro'">Registrarse</button>
+      <button type="button" (click)="modoAuth = 'login'">Iniciar sesión</button>
+    </div>
+
+    <form (ngSubmit)="enviarAuth()">
+      <ng-container *ngIf="modoAuth === 'registro'">
+        <input [(ngModel)]="formAuth.nombre" name="nombre" placeholder="Nombre" required />
+        <input [(ngModel)]="formAuth.apellido" name="apellido" placeholder="Apellido" required />
+        <input [(ngModel)]="formAuth.edad" name="edad" type="number" placeholder="Edad" required />
+        <select [(ngModel)]="formAuth.rol" name="rol">
+          <option [ngValue]="2">2 - Cliente</option>
+          <option [ngValue]="1">1 - Admin</option>
+        </select>
+      </ng-container>
+      <input [(ngModel)]="formAuth.email" name="email" type="email" placeholder="Email" required />
+      <input [(ngModel)]="formAuth.password" name="password" type="password" placeholder="Password" required />
+      <button type="submit">{{ modoAuth === 'registro' ? 'Registrar y continuar' : 'Entrar' }}</button>
+      <button type="button" (click)="mostrarAuthModal = false">Cerrar</button>
+    </form>
+  </div>
+</div>

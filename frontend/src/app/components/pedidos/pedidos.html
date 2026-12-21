@@ -1,0 +1,26 @@
+
+<header class="topbar">
+  <h2>Mis pedidos</h2>
+  <nav class="actions">
+    <a routerLink="/productos">Productos</a>
+    <button type="button" (click)="cerrarSesion()">Cerrar sesión</button>
+  </nav>
+</header>
+
+<p *ngIf="!pedidos.length">Aún no has realizado pedidos.</p>
+
+<section class="lista">
+  <article class="pedido-card" *ngFor="let pedido of pedidos">
+    <div class="pedido-head">
+      <strong>{{ pedido.id }}</strong>
+      <span>{{ pedido.fecha }}</span>
+    </div>
+    <ul>
+      <li *ngFor="let item of pedido.items">
+        {{ item.nombre }} x{{ item.cantidad }} — ${{ item.precio * item.cantidad }}
+      </li>
+    </ul>
+    <p class="total">Total: ${{ pedido.total }}</p>
+  </article>
+</section>
+

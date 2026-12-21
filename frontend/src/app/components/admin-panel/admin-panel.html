@@ -1,0 +1,18 @@
+
+<div class="admin-layout">
+  <aside class="admin-sidebar">
+    <h3>Admin</h3>
+    <nav>
+      <a routerLink="usuarios" routerLinkActive="activo">Usuarios</a>
+      <a routerLink="pedidos" routerLinkActive="activo">Pedidos</a>
+      <a routerLink="productos" routerLinkActive="activo">Productos</a>
+      <a routerLink="reportes" routerLinkActive="activo">Reportes</a>
+    </nav>
+    <a routerLink="/productos" class="link-secundario">Ver tienda</a>
+    <button type="button" (click)="cerrarSesion()">Cerrar sesión</button>
+  </aside>
+
+  <main class="admin-content">
+    <router-outlet></router-outlet>
+  </main>
+</div>
